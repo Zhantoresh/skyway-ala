@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline — SkyWay ALA</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #16212b; color: #e9eef2; font: 16px/1.5 system-ui, sans-serif; }
+      main { max-width: 34rem; padding: 2rem; }
+      .sign { display: inline-block; background: #ffc72c; color: #16212b; font-weight: 700; padding: .4rem .8rem; border-radius: 6px; letter-spacing: .02em; }
+      h1 { font-size: 1.6rem; margin: 1rem 0 .5rem; }
+      p { color: #b7c4d0; }
+      button { margin-top: 1rem; background: #2457a6; color: #fff; border: 0; border-radius: 8px; padding: .7rem 1.2rem; font: inherit; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="sign">ALA</span>
+      <h1>No connection · Байланыс жоқ · Нет связи</h1>
+      <p>SkyWay ALA could not be opened because this device is offline and the app has not been saved yet. Open it once with internet — after that the board, saved pages and your boarding passes work offline.</p>
+      <p>Интернет жоқ. Қосымшаны бір рет интернетпен ашыңыз — содан кейін ол офлайн жұмыс істейді.</p>
+      <p>Нет интернета. Откройте приложение один раз онлайн — после этого оно будет работать офлайн.</p>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </main>
+  </body>
+</html>
