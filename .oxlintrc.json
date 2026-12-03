@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "oxc"],
+  "ignorePatterns": ["dist", "node_modules", "public/sw.js", "proxy"],
+  "overrides": [{ "files": ["src/router.jsx"], "rules": { "react/only-export-components": "off" } }],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
