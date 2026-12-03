@@ -1,0 +1,117 @@
+/* SkyWay ALA — design tokens.
+   The palette comes from airport wayfinding: concourse white, tarmac ink, signage yellow,
+   Alatau blue, taxiway green (boarding / on time) and runway red (delays, errors).
+   Four themes change only these variables: Day (light), Night shift, New Year, Neon Night. */
+
+:root {
+  --font-ui: "Golos Text", system-ui, sans-serif;
+  --font-board: "Martian Mono", ui-monospace, monospace;
+
+  --bg: #f3f6f8;
+  --surface: #ffffff;
+  --surface-2: #e9eef2;
+  --ink: #16212b;
+  --ink-2: #4b5a69;
+  --line: #d3dce4;
+  --accent: #2457a6;
+  --accent-ink: #ffffff;
+  --sign: #ffc72c;
+  --sign-ink: #16212b;
+  --go: #1e9e6a;
+  --stop: #d7392f;
+  --wait: #c77d00;
+  --rail: #16212b;
+  --rail-ink: #c7d2dc;
+  --board: #0f1720;
+  --board-cell: #1a2530;
+  --board-text: #ffc72c;
+  --board-text-2: #e9eef2;
+  --focus: #2457a6;
+  --shadow: 0 1px 0 rgb(22 33 43 / 6%), 0 6px 18px -10px rgb(22 33 43 / 25%);
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+  --rail-width: 88px;
+  --topbar-height: 64px;
+  --tabbar-height: 64px;
+
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.125rem;
+  --step-2: 1.375rem;
+  --step-3: 1.75rem;
+  --step-4: 2.375rem;
+
+  color-scheme: light;
+}
+
+[data-theme="night"] {
+  --bg: #0c1218;
+  --surface: #141d26;
+  --surface-2: #1b2631;
+  --ink: #e5ecf2;
+  --ink-2: #93a3b3;
+  --line: #263544;
+  --accent: #78a6f2;
+  --accent-ink: #0c1218;
+  --sign: #ffc72c;
+  --sign-ink: #16212b;
+  --go: #3cc48c;
+  --stop: #ff6b5f;
+  --wait: #f0a52a;
+  --rail: #070b10;
+  --rail-ink: #8e9eae;
+  --board: #070b10;
+  --board-cell: #111a23;
+  --focus: #ffc72c;
+  --shadow: 0 1px 0 rgb(0 0 0 / 30%), 0 8px 24px -12px rgb(0 0 0 / 60%);
+  color-scheme: dark;
+}
+
+[data-theme="newyear"] {
+  --bg: #f5f3ee;
+  --surface: #fffdf8;
+  --surface-2: #ece7dc;
+  --ink: #132a21;
+  --ink-2: #4c5f56;
+  --line: #d9d2c2;
+  --accent: #b3122e;
+  --accent-ink: #ffffff;
+  --sign: #e9b44c;
+  --sign-ink: #132a21;
+  --go: #1d7a4f;
+  --stop: #b3122e;
+  --rail: #0f3d2e;
+  --rail-ink: #cfe2d8;
+  --board: #0f3d2e;
+  --board-cell: #155040;
+  --board-text: #f6d27a;
+  --board-text-2: #f4efe4;
+  --focus: #b3122e;
+}
+
+[data-theme="neon"] {
+  --bg: #110a22;
+  --surface: #1b1136;
+  --surface-2: #261849;
+  --ink: #f8ecff;
+  --ink-2: #b7a4d6;
+  --line: #3a2766;
+  --accent: #29d3ff;
+  --accent-ink: #110a22;
+  --sign: #ff3ea5;
+  --sign-ink: #110a22;
+  --go: #3cf2a6;
+  --stop: #ff5470;
+  --wait: #ffb347;
+  --rail: #0a0516;
+  --rail-ink: #b7a4d6;
+  --board: #0a0516;
+  --board-cell: #170d30;
+  --board-text: #ff3ea5;
+  --board-text-2: #9ef0ff;
+  --focus: #29d3ff;
+  --shadow: 0 0 0 1px rgb(255 62 165 / 18%), 0 10px 30px -12px rgb(41 211 255 / 35%);
+  color-scheme: dark;
+}
