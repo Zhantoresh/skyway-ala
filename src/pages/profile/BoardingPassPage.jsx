@@ -140,6 +140,7 @@ export default function BoardingPassPage() {
             <Icon name="trash" size={18} /> {t("pass.cancel")}
           </button>
         )}
+        {!cancelled && !canCancel && <p className="muted small">{t("pass.cancelClosed")}</p>}
       </div>
 
       <section className="panel">

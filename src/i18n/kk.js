@@ -333,6 +333,7 @@ export default {
     qrAfterCheckIn: "QR-код тіркеуден кейін шығады.",
     checkIn: "Тіркелу",
     cancel: "Брондаудан бас тарту",
+    cancelClosed: "Бас тарту жабық: ұшуға 3 сағаттан аз қалды.",
     cancelTitle: "Брондаудан бас тартасыз ба?",
     cancelText: "{flight} рейсіндегі {seat} орны басқа жолаушыларға босайды.",
     trip: "Сапар",

@@ -333,6 +333,7 @@ export default {
     qrAfterCheckIn: "The QR code appears after check-in.",
     checkIn: "Check in now",
     cancel: "Cancel booking",
+    cancelClosed: "Cancellation is closed: less than 3 hours before departure.",
     cancelTitle: "Cancel this booking?",
     cancelText: "Seat {seat} on {flight} will be released for other passengers.",
     trip: "Trip",
