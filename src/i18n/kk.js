@@ -549,7 +549,7 @@ export default {
     light: "Күндіз",
     night: "Түнгі ауысым",
     newyear: "Жаңа жыл",
-    neon: "Неон түн",
+    neon: "Неон түн (GTA VI)",
     lightHint: "Жарық терминал",
     nightHint: "Қараңғы, көзге жайлы",
     newyearHint: "Шырша, алтын және қар",

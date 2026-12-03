@@ -549,7 +549,7 @@ export default {
     light: "Day",
     night: "Night shift",
     newyear: "New Year",
-    neon: "Neon Night",
+    neon: "Neon Night (GTA VI)",
     lightHint: "Bright terminal",
     nightHint: "Dark, easy on the eyes",
     newyearHint: "Pine, gold and snow",
