@@ -1,0 +1,113 @@
+rules_version = '2';
+
+// SkyWay ALA — Firestore security rules.
+// Main idea: personal data (profile, favorites, bookings) is visible only to its owner;
+// a trip is visible only to its members, and what a member may change depends on the role.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isUser(uid) { return signedIn() && request.auth.uid == uid; }
+    function changedOnly(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    // ---------- profiles & favorites: only the owner ----------
+    match /users/{uid} {
+      allow read, create, update: if isUser(uid);
+      match /favorites/{flightId} {
+        allow read, write: if isUser(uid);
+      }
+    }
+
+    // ---------- trips ----------
+    function roleIn(data) { return data.members[request.auth.uid].role; }
+    function isMember(data) { return signedIn() && request.auth.uid in data.memberUids; }
+
+    match /trips/{tripId} {
+      allow read: if resource == null || isMember(resource.data); // null: a deleted trip (cancelling an old booking)
+
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.memberUids == [request.auth.uid]
+        && request.resource.data.members[request.auth.uid].role == 'organizer'
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3 && request.resource.data.title.size() <= 60
+        && request.resource.data.spent == 0
+        && request.resource.data.legs.size() == 0;
+
+      // organizer: edits everything except the owner
+      allow update: if isMember(resource.data) && roleIn(resource.data) == 'organizer'
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.title.size() >= 3 && request.resource.data.title.size() <= 60
+        && request.resource.data.ownerUid in request.resource.data.memberUids;
+
+      // companion: may only book into the trip / cancel own bookings (legs, spent, status)
+      allow update: if isMember(resource.data) && roleIn(resource.data) == 'companion'
+        && changedOnly(['legs', 'spent', 'status', 'updatedAt']);
+
+      // anyone signed in with a valid invite code: joins with exactly the invited role
+      allow update: if signedIn()
+        && !(request.auth.uid in resource.data.memberUids)
+        && changedOnly(['members', 'memberUids', 'joinCode', 'updatedAt'])
+        && exists(/databases/$(database)/documents/invites/$(request.resource.data.joinCode))
+        && get(/databases/$(database)/documents/invites/$(request.resource.data.joinCode)).data.tripId == tripId
+        && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([request.auth.uid])
+        && request.resource.data.members[request.auth.uid].role
+             == get(/databases/$(database)/documents/invites/$(request.resource.data.joinCode)).data.role
+        && request.resource.data.memberUids.hasAll(resource.data.memberUids)
+        && request.resource.data.memberUids.removeAll(resource.data.memberUids).hasOnly([request.auth.uid]);
+
+      // a member (not the organizer) may leave the trip
+      allow update: if isMember(resource.data) && roleIn(resource.data) != 'organizer'
+        && changedOnly(['members', 'memberUids', 'updatedAt'])
+        && !(request.auth.uid in request.resource.data.memberUids)
+        && resource.data.memberUids.removeAll(request.resource.data.memberUids).hasOnly([request.auth.uid]);
+
+      allow delete: if isMember(resource.data) && roleIn(resource.data) == 'organizer';
+
+      match /proposals/{proposalId} {
+        function trip() { return get(/databases/$(database)/documents/trips/$(tripId)).data; }
+        allow read: if isMember(trip());
+        allow create: if isMember(trip()) && roleIn(trip()) in ['organizer', 'companion']
+          && request.resource.data.authorUid == request.auth.uid
+          && request.resource.data.status == 'pending';
+        allow update: if isMember(trip()) && roleIn(trip()) == 'organizer'
+          && changedOnly(['status']) && request.resource.data.status in ['accepted', 'rejected'];
+      }
+    }
+
+    // invites: readable by any signed-in person who knows the code; created by the trip organizer
+    match /invites/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.role in ['companion', 'viewer']
+        && get(/databases/$(database)/documents/trips/$(request.resource.data.tripId)).data.members[request.auth.uid].role == 'organizer';
+      allow delete: if signedIn() && resource.data.createdBy == request.auth.uid;
+    }
+
+    // ---------- seats & bookings ----------
+    match /flightSeats/{flightId}/seats/{seat} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'confirmed'
+        && request.resource.data.price is number && request.resource.data.price > 0;
+      allow update: if signedIn() && resource.data.uid == request.auth.uid
+        && changedOnly(['status', 'checkedIn', 'checkedInAt']);
+    }
+
+    // ---------- "follow my flight" links: open by link, never listed ----------
+    match /shares/{token} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+  }
+}
